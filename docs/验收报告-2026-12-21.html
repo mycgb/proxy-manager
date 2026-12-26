@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proxy Manager V2.0 项目验收报告</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --ink: #1f2430;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --ok: #0f9d58;
+    --ok-bg: #e8f6ee;
+    --warn: #b45309;
+    --warn-bg: #fdf3e3;
+    --info: #2563eb;
+    --info-bg: #eaf1fe;
+    --err: #dc2626;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    line-height: 1.65; font-size: 14px; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 32px 20px 60px; }
+  .head { background: linear-gradient(135deg, #1f2430, #344056); color: #fff;
+    border-radius: 14px; padding: 28px 32px; margin-bottom: 22px; }
+  .head h1 { margin: 0 0 6px; font-size: 25px; letter-spacing: .5px; }
+  .head .sub { color: #c7d0e0; font-size: 13px; }
+  .head .meta { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 12px; color: #dbe3f0; }
+  .verdict { display: flex; align-items: center; gap: 14px; background: var(--ok-bg);
+    border: 1px solid #b7e1c6; border-left: 5px solid var(--ok); border-radius: 10px;
+    padding: 16px 20px; margin-bottom: 22px; }
+  .verdict .badge { background: var(--ok); color: #fff; font-weight: 700; font-size: 16px;
+    padding: 4px 14px; border-radius: 999px; white-space: nowrap; }
+  .verdict .txt { color: #14532d; font-size: 13px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 20px 24px; margin-bottom: 18px; }
+  .card h2 { margin: 0 0 14px; font-size: 17px; padding-bottom: 10px; border-bottom: 2px solid var(--line); }
+  .card h2 .n { color: var(--info); margin-right: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #f3f4f6; font-weight: 600; color: #374151; }
+  tr:last-child td { border-bottom: none; }
+  .pass { color: var(--ok); font-weight: 700; white-space: nowrap; }
+  .warn { color: var(--warn); font-weight: 700; white-space: nowrap; }
+  .tag { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 6px; margin-left: 6px; }
+  .tag-i { background: var(--info-bg); color: var(--info); }
+  .tag-w { background: var(--warn-bg); color: var(--warn); }
+  .nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .num { text-align: center; background: #f9fafb; border: 1px solid var(--line); border-radius: 10px; padding: 14px 8px; }
+  .num .v { font-size: 22px; font-weight: 800; color: var(--ink); }
+  .num .l { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  ul { margin: 6px 0 0; padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  .note { background: var(--warn-bg); border: 1px solid #f0d8a8; border-radius: 8px;
+    padding: 12px 16px; color: #7c4a03; font-size: 13px; margin-top: 12px; }
+  .foot { text-align: center; color: var(--muted); font-size: 12px; margin-top: 28px; }
+  code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: 12px; color: #b91c1c; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>Proxy Manager V2.0 · 项目验收报告</h1>
+    <div class="sub">全量验收：静态检查 / 单元测试 / 端到端回归 / 交付产物核验</div>
+    <div class="meta">
+      <span>验收日期：2026-12-21</span>
+      <span>技术栈：Electron 35.7.5 + Vue 3.5 + TypeScript + Node 22</span>
+      <span>版本：2.0.0</span>
+      <span>Schema：5</span>
+      <span>命令：68 个</span>
+    </div>
+  </div>
+
+  <div class="verdict">
+    <div class="badge">验收通过</div>
+    <div class="txt">10 个 TASK 全部交付；静态检查、252 项单测、7 组端到端回归、打包与交付物核验全部通过。发现的 2 处问题均为验收脚本自身缺陷，已修复并复跑通过。</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">01</span>关键指标</h2>
+    <div class="nums">
+      <div class="num"><div class="v">252</div><div class="l">单测总数（250 通过 / 2 跳过）</div></div>
+      <div class="num"><div class="v">7</div><div class="l">端到端脚本组全部通过</div></div>
+      <div class="num"><div class="v">68</div><div class="l">已注册 IPC 命令</div></div>
+      <div class="num"><div class="v">5</div><div class="l">数据库迁移（14 张表）</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">02</span>验收明细</h2>
+    <table>
+      <thead><tr><th style="width:31%">验收项</th><th style="width:12%">结果</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>npm run check</td><td class="pass">通过</td><td>typecheck + test + build 全绿</td></tr>
+        <tr><td>全量单元测试</td><td class="pass">通过</td><td>20 个测试文件，250 通过 + 2 跳过（跳过项为未安装平台/未验证能力的如实标注）</td></tr>
+        <tr><td>db:check</td><td class="pass">通过</td><td>5 个迁移 / 14 张表 / foreign_keys=1 / WAL 模式</td></tr>
+        <tr><td>e2e T02 代理数据管理</td><td class="pass">通过</td><td>建/列/导出无凭据泄漏/清理，UI 渲染正常</td></tr>
+        <tr><td>e2e T03 协议适配与检测</td><td class="pass">通过</td><td>22 项：HTTP/HTTPS/SOCKS4/4a/5 握手、认证、错误分类、出口 IP 真实请求、状态落库</td></tr>
+        <tr><td>e2e T04/05/10 本地代理与自动化</td><td class="pass">通过</td><td>15 断言：CONNECT 隧道真实转发（↑47B/↓162B）、流量落库、热切换 502、431、版本冲突、自动化检测</td></tr>
+        <tr><td>e2e T06 浏览器管理</td><td class="pass">通过</td><td>Chrome/Edge 真机启动并经代理转发；Firefox 未安装，如实跳过</td></tr>
+        <tr><td>e2e T07 系统代理</td><td class="pass">通过<span class="tag tag-w">内存平台</span></td><td>沙箱禁止写真实注册表，改用内存平台跑通启用→备份→切换→generation→恢复→UI 全流程</td></tr>
+        <tr><td>e2e T08 代理来源采集</td><td class="pass">通过</td><td>创建时 SSRF 拦截、真实抓取、历史记录、文件导入</td></tr>
+        <tr><td>e2e T09 监控中心</td><td class="pass">通过</td><td>overview/DNS 真实解析/事件落库/range 校验/WebRTC/三页面渲染</td></tr>
+        <tr><td>打包产物</td><td class="pass">通过</td><td><code>release/ProxyManager-Setup-2.0.0.exe</code>（约 82MB）+ blockmap；win-unpacked 冒烟日志验证 version 2.0.0 / schema 5 / commands 68</td></tr>
+        <tr><td>关于页交付项</td><td class="pass">通过</td><td>二维码资源随构建产出（dist/assets/wechat_qr-*.jpg），公众号名称「前沿软智」</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">03</span>验收中修复的脚本缺陷</h2>
+    <ul>
+      <li><code>scripts/e2e-t03.mjs</code>：UI 断言跳转 <code>#/</code>（仪表盘），而检测入口在 <code>#/proxies</code>；已修正路由，复跑全过。</li>
+      <li><code>scripts/e2e-t09.mjs</code>：TASK 04 之前编写，硬编码「流量必空」，与当前真实流量库冲突；已改为兼容有/无数据两种状态（有数据验聚合、无数据验空态说明），复跑全过。</li>
+    </ul>
+    <div class="note">以上均为验收脚本自身的断言问题，产品代码与功能未受影响。</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">04</span>已知限制与未实现项（如实标注）</h2>
+    <ul>
+      <li><strong>系统代理真机写入</strong>：当前沙箱禁止注册表写入，本机仅以内存平台验证命令流程；真实用户环境不受限。</li>
+      <li><strong>Firefox 启动器</strong>：有单测覆盖，但本机未安装 Firefox，真机代理验证未执行。</li>
+      <li><strong>macOS / Linux 打包</strong>：<code>dist:mac</code> / <code>dist:linux</code> 配置已声明，本机（Windows）未构建验证。</li>
+      <li><strong>代码签名</strong>：无签名证书，构建日志明确跳过（安装包会触发 SmartScreen 提示）。</li>
+      <li><strong>自动升级</strong>：未接入 electron-updater，blockmap 已生成但不作为升级通道。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">05</span>待确认事项</h2>
+    <ul>
+      <li>应用数据库残留历史 E2E 测试数据：<strong>8 个 <code>E2E*</code> 代理 + 3 个 <code>E2E T04 实例</code></strong>（多为早期验收未清理）。系统代理当前 <code>enabled=0</code>，无活跃会话。</li>
+      <li>如需清理，可按名称精确删除，不影响真实数据——需用户确认后执行。</li>
+    </ul>
+  </div>
+
+  <div class="foot">验收执行：WorkBuddy · 报告生成于 2026-12-21 · 项目位于 D:\vue\代理刷站</div>
+</div>
+</body>
+</html>

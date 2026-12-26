@@ -1,0 +1,26 @@
+# 依赖与构建产物
+node_modules/
+dist/
+dist-electron/
+release/
+.vite/
+coverage/
+
+# 本地数据、凭据与日志（绝不入库）
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+vault/
+credentials.vault.json
+*.log
+logs/
+.env
+.env.*
+
+# 本机 IDE / 临时文件
+.workbuddy/
+.playwright-mcp/
+.tmp-br/
+.DS_Store
+Thumbs.db
