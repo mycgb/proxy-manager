@@ -22,6 +22,15 @@ body {
   overflow: hidden;
 }
 
+/* 自定义无边框标题栏：拖拽区与交互控件分离 */
+.app-drag {
+  -webkit-app-region: drag;
+  user-select: none;
+}
+.app-no-drag {
+  -webkit-app-region: no-drag;
+}
+
 /* 原生下拉选项：强制深色底，否则 WebView2 里 option 白底黑字看不清 */
 select option,
 select optgroup {

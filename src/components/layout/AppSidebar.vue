@@ -17,7 +17,7 @@ const groups = computed(() => {
 
 <template>
   <aside class="flex w-56 shrink-0 flex-col border-r border-white/10 bg-ink-950/80">
-    <div class="flex items-center gap-3 px-5 py-5">
+    <div class="app-drag flex items-center gap-3 px-5 py-5">
       <div
         class="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600/20 text-lg text-brand-400"
       >

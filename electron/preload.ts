@@ -2,6 +2,11 @@
 import { contextBridge, ipcRenderer } from 'electron'
 import type { ApiResult } from './shared/api'
 import { IPC_INVOKE, IPC_EVENT, type PreloadApi } from './shared/ipc-bridge'
+import {
+  WINDOW_CONTROL_CHANNEL,
+  WINDOW_MAXIMIZED_CHANNEL,
+  WINDOW_MAXIMIZED_CHANGED
+} from './app/window-controls'
 
 const api: PreloadApi = {
   invoke<T>(command: string, args: Record<string, unknown> = {}): Promise<ApiResult<T>> {
@@ -26,6 +31,18 @@ const api: PreloadApi = {
     ): void => listener(eventName, payload)
     ipcRenderer.on(IPC_EVENT, handler)
     return () => ipcRenderer.removeListener(IPC_EVENT, handler)
+  },
+  windowControls: {
+    minimize: () => ipcRenderer.send(WINDOW_CONTROL_CHANNEL, 'minimize'),
+    toggleMaximize: () => ipcRenderer.send(WINDOW_CONTROL_CHANNEL, 'toggle-maximize'),
+    close: () => ipcRenderer.send(WINDOW_CONTROL_CHANNEL, 'close'),
+    isMaximized: () => ipcRenderer.invoke(WINDOW_MAXIMIZED_CHANNEL) as Promise<boolean>,
+    onMaximizedChange(listener: (maximized: boolean) => void): () => void {
+      const handler = (_event: Electron.IpcRendererEvent, maximized: boolean): void =>
+        listener(maximized)
+      ipcRenderer.on(WINDOW_MAXIMIZED_CHANGED, handler)
+      return () => ipcRenderer.removeListener(WINDOW_MAXIMIZED_CHANGED, handler)
+    }
   }
 }
 
